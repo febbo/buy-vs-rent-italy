@@ -2,7 +2,9 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
+  // GitHub Pages serves the site from https://febbo.github.io/buy-vs-rent-italy/
+  base: command === "build" || isPreview ? "/buy-vs-rent-italy/" : "/",
   plugins: [react()],
   resolve: {
     alias: {
@@ -25,4 +27,4 @@ export default defineConfig({
   preview: {
     port: 5000,
   },
-});
+}));

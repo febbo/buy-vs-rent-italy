@@ -1,5 +1,9 @@
 # Calcolatore Affitto vs Acquisto — Italia
 
+🇬🇧 [Read in English](README.en.md)
+
+**Sito:** <https://febbo.github.io/buy-vs-rent-italy/>
+
 Calcolatore web per capire se, nel tuo caso, conviene **comprare casa o restare
 in affitto** in Italia. Muovi gli slider e il risultato si aggiorna subito:
 quanto costa ciascuna opzione nel periodo scelto e quale ti fa risparmiare.
@@ -47,6 +51,13 @@ L'app è disponibile su <http://localhost:5000>.
 | `npm run build` | Genera il sito statico in `dist/` |
 | `npm run preview` | Prova in locale la build di produzione |
 | `npm run check` | Controllo dei tipi TypeScript |
+
+## Pubblicazione
+
+A ogni push su `main` il sito viene compilato e pubblicato su GitHub Pages
+tramite [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Il sito
+è servito dal percorso `/buy-vs-rent-italy/`, impostato come `base` in
+[`vite.config.ts`](vite.config.ts).
 
 ## Tecnologie
 

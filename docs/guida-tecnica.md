@@ -1,5 +1,7 @@
 # Guida tecnica — Calcolatore Affitto vs Acquisto Italia
 
+🇬🇧 [Read in English](technical-guide.md)
+
 Questa guida descrive il codice, il funzionamento, i comandi di sviluppo e la
 pubblicazione del progetto.
 
@@ -48,17 +50,20 @@ shared/
   schema.ts                  Tipi, valori iniziali, schema Zod e testi tooltip
 docs/
   guida-tecnica.md           Questa guida
+  technical-guide.md         Questa guida, in inglese
 ```
 
 ### File di configurazione principali
 
 - `package.json`: dipendenze e comandi npm.
 - `package-lock.json`: versioni risolte delle dipendenze.
-- `vite.config.ts`: plugin, alias e destinazione della build (`dist/`).
+- `vite.config.ts`: plugin, alias, percorso base e destinazione della build
+  (`dist/`).
 - `tsconfig.json`: controllo dei tipi e alias TypeScript.
 - `tailwind.config.ts` e `postcss.config.js`: configurazione dello stile.
 - `components.json`: impostazioni per aggiungere componenti shadcn/ui.
 - `design_guidelines.md`: indicazioni di design.
+- `.github/workflows/deploy.yml`: pubblicazione su GitHub Pages.
 
 ## 3. Come funziona il calcolatore
 
@@ -119,14 +124,22 @@ Requisiti: Node.js 20 o successivo.
 
 ## 5. Pubblicazione
 
-La cartella `dist/` generata da `npm run build` è un sito statico: si può
-pubblicare su qualunque hosting statico (GitHub Pages, Netlify, Cloudflare
-Pages, Vercel, ecc.).
+La cartella `dist/` generata da `npm run build` è un sito statico.
 
-Se il sito non è servito dalla radice del dominio (ad esempio GitHub Pages su
-`utente.github.io/nome-repo/`), imposta in `vite.config.ts` l'opzione
-`base: "/nome-repo/"` prima della build, altrimenti i file JS e CSS non vengono
-trovati.
+Il sito è pubblicato su GitHub Pages
+(<https://febbo.github.io/buy-vs-rent-italy/>) dal workflow
+`.github/workflows/deploy.yml`, che a ogni push su `main` (o avviandolo a mano
+da GitHub → Actions) installa le dipendenze, esegue il controllo dei tipi, fa
+la build e pubblica `dist/`.
+
+Configurazione una tantum su GitHub: **Settings → Pages → Source: GitHub
+Actions**. Con il piano gratuito il repository deve essere pubblico.
+
+Poiché il sito è servito dal sotto-percorso `/buy-vs-rent-italy/`,
+`vite.config.ts` imposta `base: "/buy-vs-rent-italy/"` per `build` e `preview`,
+mentre `npm run dev` resta sulla radice `/`. Se il repository viene rinominato o
+si usa un dominio personalizzato, aggiorna `base` di conseguenza (con un dominio
+proprio va impostato a `"/"`).
 
 L'app ha una sola pagina, quindi non serve configurare un fallback delle route.
 
